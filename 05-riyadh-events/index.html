@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وش فيه بالرياض؟ | What's On in Riyadh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="home-link" href="../index.html" title="Portfolio" aria-label="Portfolio">⌂</a>
+    <h1 data-i18n="title"></h1>
+    <button class="lang-btn" id="langBtn">English</button>
+  </header>
+
+  <main class="container">
+    <nav class="view-tabs">
+      <button class="view-tab active" data-view="all" data-i18n="allEvents"></button>
+      <button class="view-tab" data-view="fav">
+        <span data-i18n="favorites"></span> <span class="fav-count" id="favCount">0</span>
+      </button>
+    </nav>
+
+    <section class="card filters">
+      <div class="field">
+        <label for="when" data-i18n="whenLabel"></label>
+        <select id="when"></select>
+      </div>
+      <div class="field">
+        <label for="area" data-i18n="areaLabel"></label>
+        <select id="area"></select>
+      </div>
+      <div class="field">
+        <label for="type" data-i18n="typeLabel"></label>
+        <select id="type"></select>
+      </div>
+      <label class="free-toggle">
+        <input type="checkbox" id="freeOnly" />
+        <span data-i18n="freeOnly"></span>
+      </label>
+    </section>
+
+    <div class="events" id="events"></div>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <footer data-i18n="footer"></footer>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

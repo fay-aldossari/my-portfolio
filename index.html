@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fay Aldossari | Front-End Developer</title>
+  <meta name="description" content="Front-End Developer portfolio — Fay Aldossari" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <span class="logo">Fay<span>.</span></span>
+    <button class="lang-btn" id="langBtn">English</button>
+  </nav>
+
+  <header class="hero">
+    <p class="hello" data-i18n="hello"></p>
+    <h1 data-i18n="name"></h1>
+    <p class="role" data-i18n="role"></p>
+    <p class="bio" data-i18n="bio"></p>
+    <div class="skills">
+      <span>Angular</span><span>TypeScript</span><span>JavaScript</span>
+      <span>HTML / CSS</span><span>RTL / i18n</span><span>Git</span><span>Figma</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="#projects" data-i18n="seeProjects"></a>
+      <a class="btn btn-outline" href="mailto:Fay.fbm@gmail.com" data-i18n="contact"></a>
+    </div>
+  </header>
+
+  <main class="container" id="projects">
+    <h2 class="section-title" data-i18n="projectsTitle"></h2>
+    <p class="muted section-sub" data-i18n="projectsSub"></p>
+    <div class="projects" id="projectsGrid"></div>
+  </main>
+
+  <footer>
+    <span data-i18n="footer"></span> · <a href="mailto:Fay.fbm@gmail.com">Fay.fbm@gmail.com</a>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script>
+    const PROJECTS = [
+      { path: "01-end-of-service-calculator", key: "p1", tags: ["JavaScript", "Validation", "i18n"] },
+      { path: "02-hijri-converter", key: "p2", tags: ["Intl API", "Dates", "i18n"] },
+      { path: "03-salary-expense-tracker", key: "p3", tags: ["State", "localStorage", "CSS Charts"] },
+      { path: "04-productive-families", key: "p4", tags: ["Search", "Filters", "Accessibility"] },
+      { path: "05-riyadh-events", key: "p5", tags: ["Date ranges", "Favourites", "RTL"] },
+    ];
+
+    const dictionary = {
+      ar: {
+        hello: "أهلًا، أنا",
+        name: "فيء الدوسري",
+        role: "مطوّرة واجهات أمامية",
+        bio: "خريجة علوم حاسب، أطوّر واجهات ويب سريعة وسهلة الاستخدام، وأهتم بدعم اللغة العربية والتصميم من اليمين لليسار.",
+        seeProjects: "شوف المشاريع",
+        contact: "تواصل معي",
+        projectsTitle: "المشاريع",
+        projectsSub: "كل المشاريع تدعم العربية والإنجليزية وتشتغل على الجوال.",
+        open: "افتح المشروع ←",
+        footer: "© فيء الدوسري",
+        p1: "حاسبة مكافأة نهاية الخدمة",
+        p1d: "تحسب المكافأة حسب مدة الخدمة وسبب ترك العمل، مع تفصيل واضح للحساب.",
+        p2: "محوّل التاريخ الهجري",
+        p2d: "تحويل بين الهجري (أم القرى) والميلادي، مع عدّاد للمناسبات السعودية.",
+        p3: "متتبّع المصاريف من الراتب للراتب",
+        p3d: "ميزانية تبدأ من يوم الراتب ٢٧، مع رسم بياني وحد صرف يومي مقترح.",
+        p4: "دليل الأسر المنتجة",
+        p4d: "كتالوج منتجات فيه بحث ذكي بالعربي وفلترة حسب التصنيف والمدينة.",
+        p5: "وش فيه بالرياض؟",
+        p5d: "دليل فعاليات فيه فلترة بالتاريخ والمنطقة ومفضلة محفوظة.",
+      },
+      en: {
+        hello: "Hi, I'm",
+        name: "Fay Aldossari",
+        role: "Front-End Developer",
+        bio: "Computer Science graduate building fast, user-friendly web interfaces, with a focus on Arabic support and right-to-left design.",
+        seeProjects: "See projects",
+        contact: "Contact me",
+        projectsTitle: "Projects",
+        projectsSub: "Every project supports Arabic and English and works on mobile.",
+        open: "Open project →",
+        footer: "© Fay Aldossari",
+        p1: "End of Service Calculator",
+        p1d: "Estimates the award from service length and reason for leaving, with a clear breakdown.",
+        p2: "Hijri Date Converter",
+        p2d: "Converts between Hijri (Umm al-Qura) and Gregorian, with countdowns to Saudi occasions.",
+        p3: "Payday-to-Payday Expense Tracker",
+        p3d: "A budget that starts on salary day (27th), with a chart and a suggested daily limit.",
+        p4: "Productive Families Directory",
+        p4d: "Product catalogue with Arabic-aware search and category / city filters.",
+        p5: "What's On in Riyadh?",
+        p5d: "Events guide with date and area filters and saved favourites.",
+      },
+    };
+
+    const i18n = createI18n(dictionary, (lang) => {
+      document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+      renderProjects();
+    });
+
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      grid.innerHTML = "";
+      PROJECTS.forEach((p) => {
+        const card = document.createElement("a");
+        card.className = "project";
+        card.href = p.path + "/index.html";
+        card.innerHTML = `
+          <div class="thumb"><img loading="lazy" alt="" /></div>
+          <div class="project-body">
+            <h3></h3><p></p>
+            <div class="tags"></div>
+            <span class="open"></span>
+          </div>`;
+        card.querySelector("img").src = p.path + "/screenshot.png";
+        card.querySelector("img").alt = i18n.t(p.key);
+        card.querySelector("h3").textContent = i18n.t(p.key);
+        card.querySelector("p").textContent = i18n.t(p.key + "d");
+        p.tags.forEach((t) => {
+          const s = document.createElement("span");
+          s.textContent = t;
+          card.querySelector(".tags").appendChild(s);
+        });
+        card.querySelector(".open").textContent = i18n.t("open");
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("langBtn").addEventListener("click", i18n.toggle);
+    i18n.apply();
+  </script>
+</body>
+</html>

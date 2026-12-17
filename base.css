@@ -1,0 +1,100 @@
+/* ===== Base styles (shared design system) ===== */
+:root {
+  --green: #0f7b4f;
+  --green-dark: #0a5c3b;
+  --green-light: #e7f4ee;
+  --sand: #f6f1e7;
+  --text: #1d2521;
+  --muted: #6b756f;
+  --border: #e2e6e3;
+  --white: #ffffff;
+  --danger: #c0392b;
+  --radius: 14px;
+  --shadow: 0 4px 18px rgba(16, 40, 28, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: var(--sand);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  background: var(--green);
+  color: var(--white);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.app-header h1 { font-size: 1.3rem; font-weight: 700; }
+.lang-btn {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  color: var(--white);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.lang-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Layout */
+.container { max-width: 960px; margin: 28px auto; padding: 0 16px; }
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 16px; color: var(--green-dark); }
+
+/* Forms */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-weight: 600; font-size: 0.92rem; }
+input, select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+}
+input:focus, select:focus { outline: none; border-color: var(--green); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+.btn {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { background: var(--green-dark); }
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+}
+.btn-outline:hover { background: var(--green-light); }
+
+.error { color: var(--danger); font-size: 0.88rem; min-height: 1.2em; }
+.muted { color: var(--muted); font-size: 0.88rem; }
+
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px; }
+
+@media (max-width: 600px) {
+  .app-header h1 { font-size: 1.05rem; }
+  .card { padding: 18px; }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محوّل التاريخ الهجري | Hijri Date Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="home-link" href="../index.html" title="Portfolio" aria-label="Portfolio">⌂</a>
+    <h1 data-i18n="title"></h1>
+    <button class="lang-btn" id="langBtn">English</button>
+  </header>
+
+  <main class="container">
+    <section class="card today">
+      <p class="muted" data-i18n="todayLabel"></p>
+      <div class="today-hijri" id="todayHijri"></div>
+      <div class="today-greg" id="todayGreg"></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-mode="g2h" data-i18n="tabG2H"></button>
+        <button class="tab" data-mode="h2g" data-i18n="tabH2G"></button>
+      </div>
+
+      <!-- Gregorian -> Hijri -->
+      <div id="g2hPanel">
+        <div class="field">
+          <label for="gDate" data-i18n="gDateLabel"></label>
+          <input type="date" id="gDate" />
+        </div>
+      </div>
+
+      <!-- Hijri -> Gregorian -->
+      <div id="h2gPanel" hidden>
+        <div class="grid-3">
+          <div class="field">
+            <label for="hDay" data-i18n="day"></label>
+            <input type="number" id="hDay" min="1" max="30" value="1" />
+          </div>
+          <div class="field">
+            <label for="hMonth" data-i18n="month"></label>
+            <select id="hMonth"></select>
+          </div>
+          <div class="field">
+            <label for="hYear" data-i18n="year"></label>
+            <input type="number" id="hYear" min="1356" max="1500" />
+          </div>
+        </div>
+      </div>
+
+      <p class="error" id="error"></p>
+      <div class="converted" id="converted"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="countdownTitle"></h2>
+      <div class="events" id="events"></div>
+      <p class="muted" data-i18n="note"></p>
+    </section>
+  </main>
+
+  <footer data-i18n="footer"></footer>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

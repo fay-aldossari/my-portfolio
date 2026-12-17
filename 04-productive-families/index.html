@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الأسر المنتجة | Productive Families Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <a class="home-link" href="../index.html" title="Portfolio" aria-label="Portfolio">⌂</a>
+    <h1 data-i18n="title"></h1>
+    <button class="lang-btn" id="langBtn">English</button>
+  </header>
+
+  <section class="hero">
+    <p data-i18n="heroText"></p>
+    <input type="search" id="search" class="search" data-i18n-placeholder="searchPh" />
+  </section>
+
+  <main class="container">
+    <div class="filters">
+      <div class="chips" id="categoryChips"></div>
+      <div class="filter-selects">
+        <select id="city"></select>
+        <select id="sort"></select>
+      </div>
+    </div>
+
+    <p class="muted" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" data-i18n="empty" hidden></p>
+  </main>
+
+  <!-- Product details dialog -->
+  <dialog id="dialog">
+    <button class="close" id="closeDialog" aria-label="close">✕</button>
+    <div class="dialog-emoji" id="dEmoji"></div>
+    <h3 id="dName"></h3>
+    <p class="muted" id="dSeller"></p>
+    <p id="dDesc"></p>
+    <div class="dialog-footer">
+      <strong id="dPrice"></strong>
+      <span id="dCity" class="badge"></span>
+    </div>
+  </dialog>
+
+  <footer data-i18n="footer"></footer>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
